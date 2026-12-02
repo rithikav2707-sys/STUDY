@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="planner">
+    <header class="header">
+      <div>
+        <p class="eyebrow">YOUR FOCUS SPACE</p>
+        <h1>Study planner<span>.</span></h1>
+        <p class="subtitle">A little structure goes a long way.</p>
+      </div>
+      <div class="date-card" aria-label="Today's date">
+        <span id="dayName"></span>
+        <strong id="dateText"></strong>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Study progress">
+      <div>
+        <span class="summary-label">TODAY'S PROGRESS</span>
+        <p><strong id="progressCount">0</strong> of <span id="totalCount">0</span> tasks done</p>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <section class="task-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MAKE IT COUNT</p>
+          <h2>Today's plan</h2>
+        </div>
+        <span class="task-total" id="taskTotal">0 tasks</span>
+      </div>
+
+      <form class="task-form" id="taskForm">
+        <label class="sr-only" for="taskInput">What do you need to study?</label>
+        <input id="taskInput" name="task" type="text" placeholder="What do you need to study?" maxlength="100" required>
+        <label class="sr-only" for="subjectInput">Subject</label>
+        <input id="subjectInput" name="subject" type="text" placeholder="Subject" maxlength="40">
+        <button type="submit">Add task <span aria-hidden="true">+</span></button>
+      </form>
+
+      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+      <p class="empty-state" id="emptyState">Your plan is clear. Add a task to get started ✨</p>
+    </section>
+
+    <footer>One focused step at a time <span aria-hidden="true">✦</span></footer>
+  </main>
+</body>
+</html>
